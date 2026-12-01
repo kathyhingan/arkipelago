@@ -12,7 +12,7 @@
     <managingEditor>hello@luxurytoursphilippines.com (Kathy, Arkipelago)</managingEditor>
     <webMaster>hello@luxurytoursphilippines.com (Kathy, Arkipelago)</webMaster>
     <copyright>© 2026 Arkipelago Luxury Tours Philippines</copyright>
-    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 03 Nov 2026 00:00:00 +0800</lastBuildDate>
     <ttl>1440</ttl>
     <image>
       <url>https://luxurytoursphilippines.com/apple-touch-icon.png</url>
@@ -26,6 +26,13 @@
          Copy the <item> block template at the bottom of this file and fill in the details.
          ═════════════════════════════════════════════════════════ -->
 
+    <item>
+      <title>Private Islands for Rent in the Philippines: The 2027 Guide</title>
+      <link>https://luxurytoursphilippines.com/journal/private-islands-philippines/</link>
+      <guid isPermaLink="true">https://luxurytoursphilippines.com/journal/private-islands-philippines/</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0800</pubDate>
+      <description>The two ways to have a Philippine island to yourself, five properties we book, and how a whole-island rental actually gets planned and quoted.</description>
+    </item>
     <item>
       <title>Philippines Catamaran Itinerary: El Nido to Coron by Private Boat</title>
       <link>https://luxurytoursphilippines.com/journal/philippines-catamaran-itinerary/</link>

@@ -39,6 +39,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://luxurytoursphilippines.com/journal/private-islands-philippines/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://luxurytoursphilippines.com/journal/philippines-catamaran-itinerary/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -387,4 +393,15 @@
 <url><loc>https://luxurytoursphilippines.com/day-tours/bohol-countryside-day/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://luxurytoursphilippines.com/day-tours/oslob-whale-shark-day/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://luxurytoursphilippines.com/day-tours/port-barton-island-day/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url>
+    <loc>https://luxurytoursphilippines.com/privacy/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://luxurytoursphilippines.com/terms/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
