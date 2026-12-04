@@ -334,6 +334,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .form-submit{width:100%;background:var(--navy);color:var(--gold);border:none;padding:20px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;margin-top:8px;transition:background .3s;min-height:60px;font-weight:600}
 .form-submit:hover{background:var(--navy-light)}
 .form-note{font-family:'EB Garamond',serif;font-size:16px;font-style:italic;color:var(--slate);margin-top:14px;text-align:center;opacity:.7;font-weight:500}
+
+.consent-note{font-family:'Montserrat',sans-serif;font-size:12.5px;line-height:1.55;color:var(--slate);margin-top:10px;text-align:center;}
 .form-success{display:none;background:var(--navy);color:var(--warm-white);padding:32px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;font-weight:500}
 
 /* ── FOOTER ─────────────────────────────────────── */
@@ -765,6 +767,7 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
         <textarea class="form-textarea" id="message" name="message" placeholder="Where you'd love to go, what matters most, anything you want us to know, including if this needs to be kept confidential." rows="4"></textarea>
       </div>
       <button type="submit" class="form-submit">Send My Enquiry →</button>
+      <p class="consent-note">By putting your email here, you give us consent to email you about your interest in traveling to the Philippines, and you can unsubscribe at any time.</p>
       <p class="form-note">No packages. No price lists. Just a conversation.</p>
     </form>
     <div class="form-success" id="formSuccess">
