@@ -10,8 +10,9 @@
   <body>
     <div id="root"></div>
     <script>
-    /* Deal amounts: injected under the sidebar's Active Pipeline card.
-       Reads leads.deal_value + stage straight from Supabase; recomputes on DOM changes. */
+    /* Sidebar: the compiled Active Pipeline box is hidden (inaccurate); the accurate
+       Deal amounts card takes its place, reading Supabase live.
+       Sequences page: the New Sequence gradient is swapped for a solid navy button. */
     (function () {
       var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0ZHdsc3JudmFrYXhqZXpubnIiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc2NDk0MzQzOCwiZXhwIjoyMDgwNTE5NDM4fQ.REPLACE_ME';
       /* the anon key is resolved at runtime from the app bundle instead of being hardcoded */
@@ -21,6 +22,7 @@
         if (!m || !k) { return; }
         var URL = m[0] + '/rest/v1/leads?select=deal_value,stage,entered_stage_at,created_at&limit=1000';
         var GOLD = '#B8966E';
+      var NAVY = '#0B1F3A';
 
         function money(v) {
           return '$' + Math.round(v).toLocaleString('en-US');
@@ -73,16 +75,32 @@
 
         var tries = 0;
         var obs = new MutationObserver(function () {
-          if (card && card.isConnected) { return; }
-          var anchor = null, labels = document.querySelectorAll('p');
-          for (var i = 0; i < labels.length; i++) {
-            if (labels[i].textContent.trim() === 'Active Pipeline') { anchor = labels[i].closest('div'); break; }
+          if (!card || !card.isConnected) {
+            var anchor = null, labels = document.querySelectorAll('p');
+            for (var i = 0; i < labels.length; i++) {
+              if (labels[i].textContent.trim() !== 'Active Pipeline') { continue; }
+              anchor = labels[i].closest('div');
+              if (anchor) { anchor.style.display = 'none'; } /* the inaccurate compiled box */
+              break;
+            }
+            if (anchor) {
+              card = document.createElement('div');
+              card.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.18)';
+              anchor.parentNode.insertBefore(card, anchor.nextSibling);
+              refresh();
+            }
           }
-          if (!anchor) { return; }
-          card = document.createElement('div');
-          card.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.18)';
-          anchor.parentNode.insertBefore(card, anchor.nextSibling);
-          refresh();
+          /* New Sequence button: swap the washed-out gradient for solid navy + white text */
+          document.querySelectorAll('button').forEach(function (b) {
+            if (b.dataset.seqFixed) { return; }
+            if (b.textContent.trim() === 'New Sequence') {
+              b.dataset.seqFixed = '1';
+              b.style.background = NAVY;
+              b.style.color = '#FFFFFF';
+              b.style.border = '1px solid rgba(184,150,110,.55)';
+              b.style.boxShadow = '0 1px 4px rgba(0,0,0,.45)';
+            }
+          });
         });
         obs.observe(document.getElementById('root'), { childList: true, subtree: true });
         setInterval(refresh, 120000);
