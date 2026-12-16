@@ -9,5 +9,85 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+    /* Deal amounts: injected under the sidebar's Active Pipeline card.
+       Reads leads.deal_value + stage straight from Supabase; recomputes on DOM changes. */
+    (function () {
+      var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0ZHdsc3JudmFrYXhqZXpubnIiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc2NDk0MzQzOCwiZXhwIjoyMDgwNTE5NDM4fQ.REPLACE_ME';
+      /* the anon key is resolved at runtime from the app bundle instead of being hardcoded */
+      fetch('./assets/index-DOpBbHqr.js').then(function (r) { return r.text(); }).then(function (bundle) {
+        var m = bundle.match(/https:\/\/[a-z0-9]+\.supabase\.co/);
+        var k = bundle.match(/eyJ[A-Za-z0-9_.-]{80,}/);
+        if (!m || !k) { return; }
+        var URL = m[0] + '/rest/v1/leads?select=deal_value,stage,entered_stage_at,created_at&limit=1000';
+        var GOLD = '#B8966E';
+
+        function money(v) {
+          return '$' + Math.round(v).toLocaleString('en-US');
+        }
+        function kfmt(v) {
+          return v >= 1000 ? '$' + (v / 1000).toFixed(v >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : money(v);
+        }
+
+        function compute(rows) {
+          var now = new Date();
+          var ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+          var wonM = 0, wonA = 0, lostA = 0, cM = 0, cA = 0, cL = 0;
+          rows.forEach(function (r) {
+            var v = parseFloat(r.deal_value);
+            if (!v || isNaN(v)) { return; }
+            var st = r.stage;
+            var entered = (r.entered_stage_at || r.created_at || '').slice(0, 7);
+            if (st === 'Won') {
+              wonA += v; cA += 1;
+              if (entered === ym) { wonM += v; cM += 1; }
+            } else if (st === 'Lost') {
+              lostA += v; cL += 1;
+            }
+          });
+          return { wonM: wonM, wonA: wonA, lostA: lostA, cM: cM, cA: cA, cL: cL };
+        }
+
+        var card = null;
+        function render(d) {
+          if (!card || !card.isConnected) { return; }
+          var monthName = new Date().toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }).toUpperCase();
+          card.innerHTML =
+            '<p style="margin:0 0 6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.65">Deal amounts</p>' +
+            row('Won this month, ' + monthName, d.wonM, d.cM) +
+            row('Won all time', d.wonA, d.cA) +
+            row('Lost deals', d.lostA, d.cL);
+          function row(label, v, n) {
+            return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:3px 0">' +
+              '<span style="font-size:11px;opacity:.75">' + label + ' &middot; ' + n + '</span>' +
+              '<span style="font-size:13px;font-weight:600;color:' + GOLD + '">' + kfmt(v) + '</span></div>';
+          }
+        }
+
+        function refresh() {
+          fetch(URL, { headers: { apikey: k[0], Authorization: 'Bearer ' + k[0] } })
+            .then(function (r) { return r.json(); })
+            .then(function (rows) { if (Array.isArray(rows)) { render(compute(rows)); } })
+            .catch(function () {});
+        }
+
+        var tries = 0;
+        var obs = new MutationObserver(function () {
+          if (card && card.isConnected) { return; }
+          var anchor = null, labels = document.querySelectorAll('p');
+          for (var i = 0; i < labels.length; i++) {
+            if (labels[i].textContent.trim() === 'Active Pipeline') { anchor = labels[i].closest('div'); break; }
+          }
+          if (!anchor) { return; }
+          card = document.createElement('div');
+          card.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.18)';
+          anchor.parentNode.insertBefore(card, anchor.nextSibling);
+          refresh();
+        });
+        obs.observe(document.getElementById('root'), { childList: true, subtree: true });
+        setInterval(refresh, 120000);
+      });
+    })();
+    </script>
   </body>
 </html>
