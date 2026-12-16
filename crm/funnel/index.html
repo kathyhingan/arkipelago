@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Arkipelago CRM &middot; Funnel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0B1F3A;color:#E8E4D8;font-family:Georgia,serif;padding:34px 26px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:30px;color:#D4A96A;letter-spacing:.04em}
+.sub{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8FA3BF;margin:8px 0 26px}
+.funnel{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.slot{flex:1;min-width:118px}
+.arrow{align-self:center;color:#B8966E;font-size:20px;font-family:Arial}
+.stage{background:#112847;border:1px solid rgba(184,150,110,.35);border-radius:10px;padding:14px 12px;height:100%}
+.stage .label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8FA3BF;margin-bottom:8px}
+.stage .val{font-size:30px;color:#D4A96A}
+.stage .sub{font-family:Arial,sans-serif;font-size:10px;color:#8FA3BF;margin-top:6px;letter-spacing:0;text-transform:none}
+.live{background:rgba(90,180,120,.18);color:#7FD8A0;border-radius:4px;padding:1px 6px;font-size:9px}
+.todo{background:rgba(184,150,110,.18);color:#D4A96A;border-radius:4px;padding:1px 6px;font-size:9px}
+.note{font-family:Arial,sans-serif;font-size:10px;color:#6B7F9C;margin-top:6px}
+h2{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#D4A96A;margin:26px 0 12px}
+table{border-collapse:collapse;width:100%;max-width:760px}
+td{padding:8px 12px;border-bottom:1px solid rgba(184,150,110,.18);font-size:14px}
+.num{text-align:right;color:#D4A96A}
+.dim td{color:#6B7F9C}
+.bars{display:flex;gap:14px;align-items:flex-end;height:110px}
+.bar{text-align:center}
+.fill{background:linear-gradient(180deg,#D4A96A,#8a6d3b);width:30px;border-radius:4px 4px 0 0}
+.mlabel,.mnum{font-family:Arial,sans-serif;font-size:9px;color:#8FA3BF;margin-top:4px}
+.connect{background:rgba(184,150,110,.1);border:1px solid rgba(184,150,110,.3);border-radius:8px;padding:10px 14px;font-family:Arial,sans-serif;font-size:11px;color:#D4A96A;margin-bottom:14px;max-width:760px}
+.stamp{font-family:Arial,sans-serif;font-size:10px;color:#6B7F9C;margin-top:30px}
+.calc{background:#112847;border:1px solid rgba(184,150,110,.35);border-radius:10px;padding:16px;max-width:760px;font-family:Arial,sans-serif;font-size:12px;color:#C9D4E2}
+.calc input{background:#0B1F3A;color:#D4A96A;border:1px solid rgba(184,150,110,.4);border-radius:6px;padding:6px 10px;width:90px;font-size:14px}
+.calc .out{color:#D4A96A;font-size:14px;margin-top:8px}
+</style></head><body>
+<h1>The funnel, one view</h1>
+<div class="sub">Arkipelago CRM &middot; updated December 16, 2026 &middot; one conversion rate per stage, computed from the sheet of record</div>
+<div class="connect">Search Console not connected yet: &lt;HttpError 403 when requesting https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aluxurytoursphilippines.com/searchAnalytics/query?alt=json re &mdash; run the one-time consent, then re-run the generator.</div><div class="connect">GA4 not connected yet: &lt;HttpError 403 when requesting https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=50&amp;alt=json returned &quot;Request had insufficient authenticat &mdash; run the one-time consent, then re-run the generator.</div>
+<div class="funnel"><div class="slot"><div class="stage s1"><div class="label">1 &middot; Impressions <span class="todo">CONNECT</span></div><div class="val">&mdash;</div><div class="sub">&lt;HttpError 403 when requesting https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aluxurytoursphilippines.com/searchAnalytics/query?alt=json re</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s2"><div class="label">2 &middot; Clicks <span class="todo">CONNECT</span></div><div class="val">&mdash;</div><div class="sub">click-through rate</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s3"><div class="label">3 &middot; Sessions <span class="todo">CONNECT</span></div><div class="val">&mdash;</div><div class="sub">&lt;HttpError 403 when requesting https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=50&amp;alt=json returned &quot;Request had insufficient authenticat</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s4"><div class="label">4 &middot; Form starts <span class="todo">CONNECT</span></div><div class="val">&mdash;</div><div class="sub">GA4 form-start event</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s5"><div class="label">5 &middot; Form submissions <span class="live">LIVE</span></div><div class="val">97</div><div class="sub">21 this month &middot; 97 all time</div><div class="note">every Leads-sheet row = one form submission</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s6"><div class="label">6 &middot; Replies <span class="live">LIVE</span></div><div class="val">33</div><div class="sub">leads with a logged reply or touch</div><div class="note">Last touch column filled</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s7"><div class="label">7 &middot; Calls booked <span class="live">LIVE</span></div><div class="val">11</div><div class="sub">a discovery call on the calendar</div><div class="note">Next scheduled call filled</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s8"><div class="label">8 &middot; Itineraries sent <span class="live">LIVE</span></div><div class="val">9</div><div class="sub">proposal or itinerary delivered</div><div class="note">orange rows</div></div></div><div class="arrow">&rarr;</div><div class="slot"><div class="stage s9"><div class="label">9 &middot; Closed leads <span class="live">LIVE</span></div><div class="val">3</div><div class="sub">deposit landed, client won</div><div class="note">green rows; white rows in execution counted separately</div></div></div></div>
+<h2>Stage-to-stage conversion</h2>
+<table><tr class="dim"><td>Clicks from impressions</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr><tr class="dim"><td>Sessions from clicks</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr><tr class="dim"><td>Form starts from sessions</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr><tr class="dim"><td>Submissions from form starts</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr><tr><td>Replies from submissions</td><td class="num">33</td><td class="num">34.0%</td></tr><tr><td>Calls from replies</td><td class="num">11</td><td class="num">33.3%</td></tr><tr><td>Itineraries from calls</td><td class="num">9</td><td class="num">81.8%</td></tr><tr><td>Closed from itineraries</td><td class="num">3</td><td class="num">33.3%</td></tr></table>
+<h2>Form submissions by month</h2>
+<div class="bars"><div class="bar"><div class="fill" style="height:15px"></div><div class="mlabel">05/26</div><div class="mnum">3</div></div><div class="bar"><div class="fill" style="height:20px"></div><div class="mlabel">06/26</div><div class="mnum">5</div></div><div class="bar"><div class="fill" style="height:22px"></div><div class="mlabel">07/26</div><div class="mnum">6</div></div><div class="bar"><div class="fill" style="height:32px"></div><div class="mlabel">08/26</div><div class="mnum">10</div></div><div class="bar"><div class="fill" style="height:46px"></div><div class="mlabel">09/26</div><div class="mnum">16</div></div><div class="bar"><div class="fill" style="height:22px"></div><div class="mlabel">10/26</div><div class="mnum">6</div></div><div class="bar"><div class="fill" style="height:78px"></div><div class="mlabel">11/26</div><div class="mnum">29</div></div><div class="bar"><div class="fill" style="height:58px"></div><div class="mlabel">12/26</div><div class="mnum">21</div></div><div class="bar"><div class="fill" style="height:10px"></div><div class="mlabel">ta/me</div><div class="mnum">1</div></div></div>
+<h2>Reverse planner</h2>
+<div class="calc">Type a closed-deal target and this walks back up the live rates to the visits you need.
+<br><br><input id="tgt" type="number" min="1" value="3"> closed deals
+<div class="out" id="out"></div></div>
+<script>
+const R = {
+ imp2click: null,
+ click2sess: null,
+ sess2start: null,
+ start2sub: null,
+ sub2reply: 0.3402061855670103,
+ reply2call: 0.3333333333333333,
+ call2itin: 0.8181818181818182,
+ itin2close: 0.3333333333333333
+};
+function calc() {
+ const t = parseFloat(document.getElementById('tgt').value || 0);
+ if (!t) { document.getElementById('out').textContent = ''; return; }
+ let need = t, parts = [];
+ const chain = [['itineraries sent', R.itin2close], ['calls booked', R.call2itin], ['replies', R.reply2call], ['form submissions', R.sub2reply], ['form starts', R.sess2start], ['sessions', R.click2sess], ['clicks', R.imp2click], ['impressions', null]];
+ for (const [label, rate] of chain) {
+   if (rate && rate > 0) need = need / rate;
+   parts.unshift(label + ': ' + Math.ceil(need));
+ }
+ document.getElementById('out').textContent = parts.join('  \u2192  ');
+}
+document.getElementById('tgt').addEventListener('input', calc); calc();
+</script>
+<div class="stamp">Definitions: submissions = Leads-sheet rows (one per form lead). Replies = rows with Last touch filled. Calls = rows with Next scheduled call filled. Itineraries = orange rows. Closed = green rows. White rows (new + closed-won in execution) are shown separately and verified against Gmail deposits before counting as closed. Currency and rate note: GSC and GA4 figures refresh with this page; the sheet is the source of record for every stage below form submissions.</div>
+</body></html>
