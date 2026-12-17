@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /kx7-ops-view/
+Disallow: /opt-out/
 
 Sitemap: https://luxurytoursphilippines.com/sitemap.xml
