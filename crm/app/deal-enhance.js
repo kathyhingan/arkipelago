@@ -1,10 +1,12 @@
-/* Lead Management table, rebuilt client-side. v3: THEME-AWARE + crash-guarded.
-   - Uses the app's own CSS variables (--c-bg-card, --c-text-body, ...) so it reads
-     correctly in BOTH light and dark mode; gold kept as the accent.
-   - Every DOM touch is wrapped in try/catch so nothing here can white-screen the app.
-   - One search bar (the app's own drives the filter), no shadows, plain gold buttons.
-   - Location/Audit hidden; Days Since Contacted + Interactions added; sortable headers;
-     persisted column picker; row click opens the app's edit panel. */
+/* Lead Management table, rebuilt client-side. v4: column picker fixed.
+   - The picker opens as a FIXED panel attached to <body>, so no ancestor
+     overflow can clip it; all 13 options always fully visible.
+   - Exactly ONE table ever: any previous enhanced mount is removed first,
+     and the React table stays hidden.
+   - Headers and body cells are built from the SAME visible-key array in one
+     pass, so picking two columns shows exactly two columns, with data.
+   - Theme-aware (app CSS vars), gold accents, no shadows, plain gold buttons.
+   - One search bar (the app's own), sortable headers, persisted choices. */
 (function () {
   var GOLD = '#B8966E';
   var FALLBACK = { card: '#0B1F3A', body: '#E8E4D8', muted: '#AEBACB', border: 'rgba(184,150,110,.35)' };
@@ -16,7 +18,6 @@
     } catch (e) { return fb; }
   }
 
-  var DEFAULT_VISIBLE = ['name', 'phone', 'email', 'stage', 'deal', 'days', 'interactions', 'notes'];
   var ALL_COLUMNS = [
     { key: 'name', label: 'Name' },
     { key: 'company', label: 'Company' },
@@ -32,13 +33,19 @@
     { key: 'location', label: 'Location' },
     { key: 'audit', label: 'Audit' }
   ];
+  var KEYSET = {};
+  ALL_COLUMNS.forEach(function (c) { KEYSET[c.key] = 1; });
+  var DEFAULT_VISIBLE = ['name', 'phone', 'email', 'stage', 'deal', 'days', 'interactions', 'notes'];
 
   function loadVisible() {
+    var out = [];
     try {
       var s = JSON.parse(localStorage.getItem('crmVisibleCols') || 'null');
-      if (Array.isArray(s) && s.length) { return s; }
+      if (Array.isArray(s)) {
+        s.forEach(function (k) { if (KEYSET[k] && out.indexOf(k) === -1) { out.push(k); } });
+      }
     } catch (e) {}
-    return DEFAULT_VISIBLE.slice();
+    return out.length ? out : DEFAULT_VISIBLE.slice();
   }
   function saveVisible(vv) { try { localStorage.setItem('crmVisibleCols', JSON.stringify(vv)); } catch (e) {} }
 
@@ -48,11 +55,14 @@
     sortKey = localStorage.getItem('crmSortKey') || 'name';
     sortDir = localStorage.getItem('crmSortDir') || 'asc';
   } catch (e) {}
+  if (!KEYSET[sortKey]) { sortKey = 'name'; }
   var query = '';
   var rows = [];
   var cfg = null;
   var mount = null;
+  var menuEl = null;
   var reactSearchBound = null;
+  var menuOpen = false;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -90,6 +100,7 @@
     try {
       var tables = document.querySelectorAll('table');
       for (var i = 0; i < tables.length; i++) {
+        if (tables[i].id === 'lm-table') { continue; }
         var ths = tables[i].querySelectorAll('th');
         for (var j = 0; j < ths.length; j++) {
           var t = ths[j].textContent.trim().toLowerCase();
@@ -103,11 +114,10 @@
   function hideOriginal() {
     try {
       var rt = findReactTable();
-      if (!rt) { return null; }
+      if (!rt) { return; }
       var host = rt.closest('div');
       if (host) { host.style.display = 'none'; }
-      return rt;
-    } catch (e) { return null; }
+    } catch (e) {}
   }
 
   function bindReactSearch() {
@@ -128,9 +138,63 @@
     } catch (e) {}
   }
 
+  /* ---- the column picker as a body-level fixed panel ---- */
+  function buildMenu(btn) {
+    closeMenu();
+    var card = v('--c-bg-card', FALLBACK.card);
+    var body = v('--c-text-body', FALLBACK.body);
+    var border = v('--c-border', FALLBACK.border);
+    menuEl = document.createElement('div');
+    menuEl.id = 'lm-colmenu';
+    var html = '';
+    ALL_COLUMNS.forEach(function (c) {
+      html += '<label style="display:flex;gap:9px;align-items:center;padding:7px 10px;color:' + body + ';font-size:12.5px;cursor:pointer;white-space:nowrap">' +
+        '<input type="checkbox" data-col="' + c.key + '"' + (visible.indexOf(c.key) !== -1 ? ' checked' : '') + '> ' + c.label + '</label>';
+    });
+    menuEl.innerHTML = html;
+    menuEl.style.cssText = 'position:fixed;z-index:99999;background:' + card + ';border:1px solid ' + border +
+      ';border-radius:10px;padding:8px;min-width:200px;max-height:70vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(menuEl);
+    var r = btn.getBoundingClientRect();
+    var top = Math.min(r.bottom + 6, window.innerHeight - 380);
+    var left = Math.min(r.left, window.innerWidth - 230);
+    menuEl.style.top = Math.max(10, top) + 'px';
+    menuEl.style.left = Math.max(10, left) + 'px';
+    menuEl.querySelectorAll('input').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var k = cb.dataset.col;
+        if (cb.checked && visible.indexOf(k) === -1) { visible.push(k); }
+        if (!cb.checked) { visible = visible.filter(function (x) { return x !== k; }); }
+        if (!visible.length) { visible = DEFAULT_VISIBLE.slice(); }
+        saveVisible(visible);
+        render();
+        refreshMenuChecks();
+      });
+    });
+    menuOpen = true;
+  }
+  function refreshMenuChecks() {
+    if (!menuEl) { return; }
+    menuEl.querySelectorAll('input').forEach(function (cb) {
+      cb.checked = visible.indexOf(cb.dataset.col) !== -1;
+    });
+  }
+  function closeMenu() {
+    if (menuEl && menuEl.parentNode) { menuEl.parentNode.removeChild(menuEl); }
+    menuEl = null;
+    menuOpen = false;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (menuEl && !menuEl.contains(e.target) && e.target.id !== 'lm-cols' && e.target.parentNode !== null && e.target.parentNode.id !== 'lm-cols') {
+        closeMenu();
+      }
+    } catch (err) {}
+  });
+
   function render() {
     if (!mount || !mount.isConnected) { return; }
-    var card = v('--c-bg-card', FALLBACK.card);
     var body = v('--c-text-body', FALLBACK.body);
     var muted = v('--c-text-muted', FALLBACK.muted);
     var border = v('--c-border', FALLBACK.border);
@@ -152,20 +216,17 @@
       return sortDir === 'asc' ? m : -m;
     });
 
+    var cols = visible.slice();
+    if (!cols.length) { cols = DEFAULT_VISIBLE.slice(); }
+
     var html = '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap">' +
-      '<div style="position:relative"><button id="lm-cols" style="background:' + GOLD + ';color:#0B1F3A;border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600">Columns &#9662;</button>' +
-      '<div id="lm-colmenu" style="display:none;position:absolute;right:0;top:110%;z-index:30;background:' + card + ';border:1px solid ' + border + ';border-radius:10px;padding:8px;min-width:190px">';
-    ALL_COLUMNS.forEach(function (c) {
-      html += '<label style="display:flex;gap:8px;align-items:center;padding:5px 6px;color:' + body + ';font-size:12.5px;cursor:pointer">' +
-        '<input type="checkbox" data-col="' + c.key + '"' + (visible.indexOf(c.key) !== -1 ? ' checked' : '') + '> ' + c.label + '</label>';
-    });
-    html += '</div></div>' +
+      '<button id="lm-cols" style="background:' + GOLD + ';color:#0B1F3A;border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600">Columns &#9662; (' + cols.length + ')</button>' +
       '<span style="color:' + muted + ';font-size:11.5px">' + view.length + ' of ' + rows.length + ' leads</span>' +
       '<button id="lm-refresh" style="background:' + GOLD + ';color:#0B1F3A;border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600">Refresh</button></div>';
 
     html += '<div style="overflow:auto;border:1px solid ' + border + ';border-radius:12px">' +
-      '<table style="border-collapse:collapse;width:100%;font-size:12.5px"><thead><tr>';
-    visible.forEach(function (k) {
+      '<table id="lm-table" style="border-collapse:collapse;width:100%;font-size:12.5px"><thead><tr>';
+    cols.forEach(function (k) {
       var lbl = (ALL_COLUMNS.filter(function (c) { return c.key === k; })[0] || {}).label || k;
       var arrow = sortKey === k ? (sortDir === 'asc' ? ' &#9650;' : ' &#9660;') : '';
       html += '<th data-sort="' + k + '" style="text-align:left;padding:10px 12px;color:' + GOLD + ';font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid ' + border + ';cursor:pointer;white-space:nowrap">' + lbl + arrow + '</th>';
@@ -173,7 +234,7 @@
     html += '</tr></thead><tbody>';
     view.forEach(function (r) {
       html += '<tr data-email="' + esc(r.email || '') + '" style="cursor:pointer">';
-      visible.forEach(function (k) {
+      cols.forEach(function (k) {
         var extra = '';
         if (k === 'notes') { extra = ' style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"'; }
         if (k === 'stage') { extra = ' style="color:' + GOLD + '"'; }
@@ -187,19 +248,9 @@
 
     mount.querySelector('#lm-cols').addEventListener('click', function (e) {
       e.stopPropagation();
-      var m = mount.querySelector('#lm-colmenu');
-      m.style.display = m.style.display === 'none' ? 'block' : 'none';
+      if (menuOpen) { closeMenu(); } else { buildMenu(e.target); }
     });
     mount.querySelector('#lm-refresh').addEventListener('click', function () { fetchData(); });
-    mount.querySelectorAll('#lm-colmenu input').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        var k = cb.dataset.col;
-        if (cb.checked && visible.indexOf(k) === -1) { visible.push(k); }
-        if (!cb.checked) { visible = visible.filter(function (x) { return x !== k; }); }
-        if (!visible.length) { visible = DEFAULT_VISIBLE.slice(); }
-        saveVisible(visible); render();
-      });
-    });
     mount.querySelectorAll('th[data-sort]').forEach(function (th) {
       th.addEventListener('click', function () {
         var k = th.dataset.sort;
@@ -219,6 +270,7 @@
         try {
           var reactRows = document.querySelectorAll('table tbody tr');
           for (var i = 0; i < reactRows.length; i++) {
+            if (reactRows[i].id === 'lm-table') { continue; }
             if (reactRows[i].textContent.indexOf(email) !== -1) { reactRows[i].click(); return; }
           }
         } catch (e) {}
@@ -226,18 +278,16 @@
     });
   }
 
-  document.addEventListener('click', function (e) {
-    try {
-      var menu = mount && mount.querySelector && mount.querySelector('#lm-colmenu');
-      if (menu && menu.style.display === 'block' && !menu.contains(e.target)) { menu.style.display = 'none'; }
-    } catch (err) {}
-  });
-
   function fetchData() {
     if (!cfg) { return; }
     fetch(cfg.url + '/rest/v1/leads?select=*&limit=1000', { headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key } })
       .then(function (r) { return r.json(); })
-      .then(function (data) { if (Array.isArray(data)) { rows = data; try { render(); } catch (e) {} } })
+      .then(function (data) {
+        if (Array.isArray(data)) {
+          rows = data;
+          if (!menuOpen) { try { render(); } catch (e) {} }
+        }
+      })
       .catch(function () {});
   }
 
@@ -245,6 +295,11 @@
     try {
       hideOriginal();
       bindReactSearch();
+      /* exactly one mount ever: kill stale ones */
+      var stale = document.querySelectorAll('#lm-enhanced');
+      for (var i = 0; i < stale.length; i++) {
+        if (stale[i] !== mount) { stale[i].parentNode.removeChild(stale[i]); }
+      }
       if ((!mount || !mount.isConnected) && findReactTable()) {
         var rt = findReactTable();
         var host = rt.closest('div');
