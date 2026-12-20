@@ -30,7 +30,7 @@
     { key: 'interactions', label: 'Interactions' },
     { key: 'notes', label: 'Notes' },
     { key: 'created', label: 'Created' },
-    { key: 'journey', label: 'Target Journey Date' },
+    { key: 'journeyType', label: 'Journey Type' },
     { key: 'destinations', label: 'Target Destinations' },
     { key: 'location', label: 'Location' },
     { key: 'audit', label: 'Audit' }
@@ -85,7 +85,7 @@
       case 'interactions': return (r.interactions != null ? String(r.interactions) : '');
       case 'notes': return (r.notes || '').slice(0, 90);
       case 'created': return (r.created_at || '').slice(0, 10);
-      case 'journey': return r.journey_start_date || '';
+      case 'journeyType': return r.journey_type || '';
       case 'destinations': return r.travel_dates || '';
       case 'location': return r.location || '';
       case 'audit': return r.audit_status || '';
