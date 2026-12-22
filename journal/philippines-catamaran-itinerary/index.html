@@ -149,6 +149,13 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
 .img-caption{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--slate);opacity:.6;padding:10px 20px 0;max-width:700px;margin:0 auto 2.4em;line-height:1.5}
 @media(min-width:1024px){.img-caption{padding:10px 0 0}}
 
+/* BOAT PHOTO GALLERY */
+.boat-gallery{display:grid;grid-template-columns:1fr;gap:18px;margin:2.4em 0}
+@media(min-width:600px){.boat-gallery{grid-template-columns:1fr 1fr;gap:18px 12px}.boat-gallery .wide{grid-column:1/-1}}
+.boat-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.boat-gallery .plan img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.boat-gallery figcaption{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--slate);opacity:.7;padding-top:8px;line-height:1.5}
+
 /* PULL QUOTE */
 .pull-quote{background:var(--navy);padding:40px 24px;margin:2.8em 0;text-align:center}
 @media(min-width:768px){.pull-quote{padding:52px 48px}}
@@ -396,6 +403,19 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   <p>For a crossing like this we put two boats in front of you, and the route is identical either way. The first is a 58-foot sailing catamaran, Philippine-based and Philippine-operated, with five guest cabins, all with private en-suite bathrooms, air-conditioning that runs through the night, a flybridge with a second helm, and a professional captain and crew. The second is a 44-foot Lagoon, two queen cabins with en-suite bathrooms, fan-cooled, offered through a third-party listing with the skipper included.</p>
 
   <p>The difference is the usual one: size, age below decks, cooling, and who is accountable when something needs fixing. The local boat mobilizes faster, carries a crew that knows these waters the way a driver knows his own street, and comes with written contract and insurance terms. The listing boat costs less and sleeps fewer. We price both honestly and let you choose; the corridor does not care which hull you take it on.</p>
+
+  <div class="boat-gallery">
+    <figure class="wide"><img src="/images/catamaran-58-aerial.jpg" alt="Aerial view of the 58-foot catamaran at anchor, showing flybridge and aft swim platforms" width="1600" height="900" loading="lazy"><figcaption>At anchor: flybridge above, swim platform aft</figcaption></figure>
+    <figure><img src="/images/catamaran-58-trampolines.jpg" alt="Foredeck trampoline nets of the catamaran looking towards a green coastline" width="1600" height="1066" loading="lazy"><figcaption>The foredeck nets</figcaption></figure>
+    <figure><img src="/images/catamaran-58-aft-dining.jpg" alt="Teak dining table on the covered aft deck facing a turquoise cove" width="1600" height="1067" loading="lazy"><figcaption>Dining on the aft deck</figcaption></figure>
+    <figure><img src="/images/catamaran-58-saloon.jpg" alt="Saloon with wraparound seating and dining table inside the catamaran" width="1600" height="1066" loading="lazy"><figcaption>The saloon</figcaption></figure>
+    <figure><img src="/images/catamaran-58-cabin.jpg" alt="Guest cabin with double bed and large windows aboard the catamaran" width="1600" height="1066" loading="lazy"><figcaption>A guest cabin</figcaption></figure>
+    <figure><img src="/images/catamaran-58-galley.jpg" alt="Galley with gas range, oven, microwave and double sink" width="1600" height="1067" loading="lazy"><figcaption>The galley</figcaption></figure>
+    <figure><img src="/images/catamaran-58-bathroom.jpg" alt="Compact en-suite bathroom with basin, mirror and toilet" width="1600" height="1066" loading="lazy"><figcaption>An en-suite bathroom</figcaption></figure>
+    <figure><img src="/images/catamaran-58-sailing.jpg" alt="A Leopard 58 catamaran under sail, seen from above" width="960" height="640" loading="lazy"><figcaption>The model under sail (builder's photo)</figcaption></figure>
+    <figure><img src="/images/catamaran-58-foredeck-cockpit.jpg" alt="Covered forward cockpit of a Leopard 58 lit at night" width="1547" height="1017" loading="lazy"><figcaption>The forward cockpit on the model (builder's photo)</figcaption></figure>
+    <figure class="wide plan"><img src="/images/catamaran-58-floor-plan.jpg" alt="Leopard 58 deck plans showing cabin and saloon layout" width="1200" height="993" loading="lazy"><figcaption>Builder's layout for the model; cabin arrangement varies by boat</figcaption></figure>
+  </div>
 
   <h2>After the Crossing</h2>
 
