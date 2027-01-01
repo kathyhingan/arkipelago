@@ -232,7 +232,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .hero-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,#0B1F3A)}
 .hero.has-photo{flex-direction:column;min-height:0}
 .hero.has-photo .hero-inner{padding-top:20px}
-@media(min-width:768px){
+@media(min-width:768px) and (max-width:1199px){.hero-photo{width:calc(100% + 120px);margin:0 -60px;aspect-ratio:16/9}.hero-photo img{object-position:50% 60%}}
+@media(min-width:1200px){
   .hero.has-photo{min-height:min(820px,calc(100svh - 73px));flex-direction:row;align-items:center}
   .hero-photo{position:absolute;inset:0;width:100%;margin:0;max-height:none;aspect-ratio:auto}
   .hero-photo img{object-position:70% 60%}
