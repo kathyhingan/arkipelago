@@ -29,17 +29,20 @@
 
 <!-- ── Open Graph ──────────────────────────────────────────────── -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.luxurytoursphilippines.com/experiences/honeymoon-proposals/">
+<meta property="og:url" content="https://luxurytoursphilippines.com/experiences/honeymoon-proposals/">
 <meta property="og:title" content="Philippines Honeymoon & Proposal Planning | Arkipelago">
 <meta property="og:description" content="Bespoke Philippines honeymoon journeys and surprise proposal planning. Private islands, hidden sandbars, moments designed to last a lifetime.">
-<meta property="og:image" content="https://luxurytoursphilippines.com/apple-touch-icon.png">
+<meta property="og:image" content="https://luxurytoursphilippines.com/images/coron-proposal-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A couple inside a heart of candles on a beach in Coron, at dusk">
 <meta property="og:site_name" content="Arkipelago Luxury Tours Philippines">
 
 <!-- ── Twitter Card ────────────────────────────────────────────── -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Philippines Honeymoon & Proposal Planning | Arkipelago">
 <meta name="twitter:description" content="Private Philippines honeymoon journeys and surprise proposal planning. Designed entirely around you.">
-<meta name="twitter:image" content="https://luxurytoursphilippines.com/apple-touch-icon.png">
+<meta name="twitter:image" content="https://luxurytoursphilippines.com/images/coron-proposal-og.jpg">
 
 <!-- ── JSON-LD: TouristTrip ────────────────────────────────────── -->
 <script type="application/ld+json">
@@ -222,6 +225,50 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .btn-ghost:hover{color:var(--gold)}
 .btn-ghost::before{content:'';display:block;width:24px;height:1px;background:currentColor}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PHOTOGRAPHY ────────────────────────────────── */
+.hero-photo{display:block;position:relative;width:calc(100% + 48px);margin:0 -24px;aspect-ratio:1/1;max-height:54vh;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.hero-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,#0B1F3A)}
+.hero.has-photo{flex-direction:column;min-height:0}
+.hero.has-photo .hero-inner{padding-top:20px}
+@media(min-width:768px){
+  .hero.has-photo{min-height:min(820px,calc(100svh - 73px));flex-direction:row;align-items:center}
+  .hero-photo{position:absolute;inset:0;width:100%;margin:0;max-height:none;aspect-ratio:auto}
+  .hero-photo img{object-position:70% 60%}
+  .hero-photo::after{height:auto;inset:0;background:linear-gradient(90deg,rgba(11,31,58,.86) 0%,rgba(11,31,58,.66) 34%,rgba(11,31,58,.12) 64%,rgba(11,31,58,0) 100%)}
+  .hero.has-photo .hero-inner{max-width:590px}
+  .hero.has-photo .hero-sub{color:rgba(250,248,244,.88)}
+  .hero.has-photo .btn-ghost{color:rgba(250,248,244,.85)}
+}
+.hero.has-photo::before{display:none}
+.ph{margin:0}
+.ph img{width:100%;height:auto;display:block}
+.ph figcaption{font-family:'EB Garamond',serif;font-size:16px;font-style:italic;line-height:1.6;color:rgba(250,248,244,.66);margin-top:12px}
+.ph-tall{margin-top:44px}
+@media(min-width:1024px){#honeymoon .split{align-items:center}}
+.evening{margin-top:56px}
+.evening-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.2vw,38px);font-weight:500;line-height:1.2;color:var(--warm-white);margin-bottom:14px}
+.evening-intro{font-family:'EB Garamond',serif;font-size:19px;line-height:1.85;color:rgba(250,248,244,.74);max-width:720px;margin-bottom:28px;font-weight:500}
+.evening-pair{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+.evening-pair img{aspect-ratio:3/2;object-fit:cover}
+@media(min-width:768px){.evening-pair{grid-template-columns:1fr 1fr;gap:24px}}
+.evening-link{display:inline-block;margin-top:28px;font-family:'EB Garamond',serif;font-size:19px;color:var(--gold-bright);text-decoration:underline;text-underline-offset:4px}
+
+.strip{margin-top:48px}
+.strip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.strip-title{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.2;font-weight:500;color:var(--warm-white)}
+.strip-nav{display:flex;gap:10px}
+.strip-btn{width:46px;height:46px;border:1px solid rgba(184,150,110,.55);background:none;color:var(--gold-bright);font-size:18px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.strip-btn:hover:not(:disabled){background:var(--gold);color:var(--navy)}
+.strip-btn:disabled{opacity:.3;cursor:default}
+.strip-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-24px;padding-right:24px}
+.strip-track::-webkit-scrollbar{display:none}
+.strip-track:focus-visible,.strip-btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+.strip-slide{flex:0 0 auto;margin:0;scroll-snap-align:start;max-width:86vw}
+.strip-slide img{display:block;height:256px;width:auto;max-width:86vw;object-fit:cover}
+.strip-slide figcaption{font-family:'EB Garamond',serif;font-size:16px;font-style:italic;line-height:1.6;color:rgba(250,248,244,.66);margin-top:10px}
+@media(min-width:768px){.strip-slide,.strip-slide img{max-width:none}.strip-slide img{height:460px}.strip-track{margin-right:0;padding-right:0}}
 
 /* ── TWO-SEGMENT STRIP ──────────────────────────── */
 .segment-strip{background:var(--navy-light);padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(184,150,110,.15);border-bottom:1px solid rgba(184,150,110,.15)}
@@ -504,7 +551,11 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero has-photo">
+  <picture class="hero-photo">
+    <source media="(max-width:767px)" srcset="/images/coron-proposal-beach-mobile-900.webp">
+    <img src="/images/coron-proposal-beach-aerial-1920.webp" srcset="/images/coron-proposal-beach-aerial-1100.webp 1100w, /images/coron-proposal-beach-aerial-1920.webp 1920w" sizes="100vw" width="1920" height="926" fetchpriority="high" alt="A couple embraces inside a heart of candles on a beach in Coron, at dusk, seen from above the limestone cliffs">
+  </picture>
   <div class="hero-inner">
     <div class="hero-eyebrow">Couples · Honeymooners · Proposal Planners</div>
     <h1>The Philippines,<br>designed for <em>the two of you.</em></h1>
@@ -547,6 +598,10 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
           <p>That is exactly what we're here for.</p>
           <p>We design every element of your honeymoon from scratch, the destinations, the properties, the private vessels, the exact sunset you'll watch from your terrace and why it's better on a Tuesday in Coron than a Saturday in El Nido. You make one decision: tell us when you want to disappear. We handle everything else.</p>
         </div>
+        <figure class="ph ph-tall">
+          <img src="/images/coron-beach-dinner-dusk-1000.webp" srcset="/images/coron-beach-dinner-dusk-700.webp 700w, /images/coron-beach-dinner-dusk-1000.webp 1000w" sizes="(min-width:1024px) 45vw, 92vw" width="1000" height="667" loading="lazy" alt="A couple sits at a low table on the sand at sunset in Coron, Palawan, with candles and flowers behind them">
+          <figcaption>A low table, two cushions, and the last of the light in Coron.</figcaption>
+        </figure>
       </div>
       <div class="split-aside reveal reveal-delay-2">
         <div class="feeling-cards">
@@ -604,7 +659,7 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
       <div class="dest-card reveal reveal-delay-2">
         <div class="dest-region">Pamalican Island</div>
         <div class="dest-name">Amanpulo</div>
-        <div class="dest-body">Forty-five minutes by private Cessna from Manila. One of the finest resort properties in Southeast Asia, and by design, no mass tourism problem. For proposals, honeymoons, or simply the most private week of your lives. From USD 1,200/night.</div>
+        <div class="dest-body">Forty-five minutes by private Cessna from Manila. One of the finest resort properties in Southeast Asia, and by design, no mass tourism problem. For proposals, honeymoons, or simply the most private week of your lives.</div>
         <span class="dest-tag">3–7 nights standalone</span>
       </div>
     </div>
@@ -620,6 +675,72 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
     <h2 class="section-title reveal reveal-delay-1">She won't suspect<br><em>a thing.</em></h2>
     <div class="section-body reveal reveal-delay-2">
       <p>We speak directly to the person doing the planning, because we understand the stakes. This is the most important moment of your relationship, and you will not get a second chance at it. You need someone who has done this before, who knows where to position the photographer, how to build a decoy activity that feels completely natural, and what to do when the weather changes at 4pm.</p>
+    </div>
+    <div class="evening">
+      <h3 class="evening-title">One evening in Coron</h3>
+      <p class="evening-intro">A heart of candles in the sand. Rose petals. A low table set beside the rocks, and live music a few steps away. We planned this proposal in November 2026, and the couple kindly let us share it.</p>
+      <figure class="ph">
+        <img src="/images/coron-beach-proposal-candles-1500.webp" srcset="/images/coron-beach-proposal-candles-900.webp 900w, /images/coron-beach-proposal-candles-1500.webp 1500w" sizes="(min-width:1200px) 1200px, 92vw" width="1500" height="1000" loading="lazy" alt="A man kneels to propose inside a heart of candles and rose petals on a beach in Coron, Palawan">
+        <figcaption>The question.</figcaption>
+      </figure>
+      <div class="evening-pair">
+        <figure class="ph">
+          <img src="/images/coron-proposal-heart-aerial-1100.webp" srcset="/images/coron-proposal-heart-aerial-700.webp 700w, /images/coron-proposal-heart-aerial-1100.webp 1100w" sizes="(min-width:768px) 46vw, 92vw" width="1100" height="733" loading="lazy" alt="A newly engaged couple embraces beside a beach picnic and candles in Coron, photographed from above">
+          <figcaption>The answer.</figcaption>
+        </figure>
+        <figure class="ph">
+          <img src="/images/coron-sunset-dinner-for-two-1400.webp" srcset="/images/coron-sunset-dinner-for-two-800.webp 800w, /images/coron-sunset-dinner-for-two-1400.webp 1400w" sizes="(min-width:768px) 46vw, 92vw" width="1400" height="934" loading="lazy" alt="A couple shares a candlelit beach picnic facing the sea at dusk in Coron, Palawan">
+          <figcaption>And then nowhere else to be.</figcaption>
+        </figure>
+      </div>
+      <div class="strip" role="region" aria-label="More photographs from the evening">
+        <div class="strip-head">
+          <div class="strip-title">More from the evening</div>
+          <div class="strip-nav">
+            <button type="button" class="strip-btn" data-dir="-1" aria-label="Previous photographs">&#8592;</button>
+            <button type="button" class="strip-btn" data-dir="1" aria-label="Next photographs">&#8594;</button>
+          </div>
+        </div>
+        <div class="strip-track" tabindex="0" aria-label="Photo carousel, scroll sideways">
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-reaction.webp" width="720" height="900" loading="lazy" decoding="async" alt="A woman covers her face in surprise as her partner kneels inside a heart of candles in Coron">
+            <figcaption>The moment she understood.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-piggyback.webp" width="1349" height="900" loading="lazy" decoding="async" alt="A newly engaged couple laughing on a beach in Coron, with limestone cliffs behind them">
+            <figcaption>Just engaged.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-shoreline.webp" width="1349" height="900" loading="lazy" decoding="async" alt="A man carries his fiancee along the shoreline at sunset in Coron, Palawan">
+            <figcaption>Straight into the water.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-close.webp" width="600" height="900" loading="lazy" decoding="async" alt="A couple nose to nose at golden hour, engagement ring visible">
+            <figcaption>A quiet minute.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-toast.webp" width="1349" height="900" loading="lazy" decoding="async" alt="A couple raises two glasses against the sunset in Coron">
+            <figcaption>To the two of them.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-bangka.webp" width="1349" height="900" loading="lazy" decoding="async" alt="An outrigger boat crosses the bay at sunset in front of a seated couple in Coron">
+            <figcaption>A bangka on the way home.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-dusk.webp" width="723" height="900" loading="lazy" decoding="async" alt="Two people sit by candlelight facing the islands off Coron at dusk">
+            <figcaption>The last of the light.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-candles.webp" width="1349" height="900" loading="lazy" decoding="async" alt="A couple at a candlelit beach picnic beside a heart of candles and rose petals on a beach in Coron">
+            <figcaption>Everything the crew set out.</figcaption>
+          </figure>
+          <figure class="strip-slide">
+            <img src="/images/coron-proposal-stars.webp" width="750" height="900" loading="lazy" decoding="async" alt="A couple on the rocks under a starry sky on a beach in Coron">
+            <figcaption>And then the stars.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <a class="evening-link" href="/journal/philippines-proposal-planning-coron/">See how a Coron proposal evening runs, hour by hour</a>
     </div>
     <div class="proposal-wrap reveal reveal-delay-2">
       <div class="proposal-eyebrow">How we handle it</div>
@@ -649,7 +770,7 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
         <div class="proposal-step">
           <div class="proposal-step-num">Step 05</div>
           <div class="proposal-step-title">After the yes</div>
-          <div class="proposal-step-body">Champagne waiting. Private dinner arranged. The rest of the evening, and the rest of the journey, is already planned.</div>
+          <div class="proposal-step-body">Champagne on request. Private dinner arranged. The rest of the evening, and the rest of the journey, is already planned.</div>
         </div>
         <div class="proposal-step">
           <div class="proposal-step-num">Step 06</div>
@@ -678,7 +799,7 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
       <div class="include-item"><div class="include-dot"></div>For proposals: photographer, decoy planning, contingency and post-proposal setup</div>
     </div>
     <div style="margin-top:32px;padding:24px 28px;background:rgba(11,31,58,.06);border-left:3px solid var(--gold)">
-      <p style="font-family:'EB Garamond',serif;font-size:19px;color:var(--slate);line-height:1.85;font-weight:500">International flights, alcoholic beverages, personal shopping, and gratuities for guides and crew are not included. Travel insurance is strongly recommended, we can refer trusted providers.</p>
+      <p style="font-family:'EB Garamond',serif;font-size:19px;color:var(--slate);line-height:1.85;font-weight:500">International flights, alcoholic beverages (apart from the champagne we include on request for proposals), personal shopping, and gratuities for guides and crew are not included. Travel insurance is strongly recommended, we can refer trusted providers.</p>
     </div>
   </div>
 </section>
@@ -760,7 +881,7 @@ footer{background:#070F1C;padding:64px 24px 36px;border-top:1px solid rgba(184,1
       </div>
       <div class="form-group">
         <label class="form-label" for="timing">Rough timing</label>
-        <input class="form-input" type="text" id="timing" name="dates" placeholder="e.g. March 2026, or 'flexible'">
+        <input class="form-input" type="text" id="timing" name="dates" placeholder="e.g. June 2027, or 'flexible'">
       </div>
       <div class="form-group">
         <label class="form-label" for="message">Tell us what you're imagining</label>
@@ -897,5 +1018,19 @@ function submitForm(e){
 })();
 </script>
 <script src="/form-guard.js"></script>
+<script>
+document.querySelectorAll('.strip').forEach(function(w){
+  var t=w.querySelector('.strip-track'),b=w.querySelectorAll('.strip-btn');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){b[0].disabled=t.scrollLeft<8;b[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
+  b.forEach(function(x){x.addEventListener('click',function(){
+    var dir=+x.dataset.dir,s=[].slice.call(t.children),l=t.getBoundingClientRect().left,at=0;
+    s.forEach(function(e,i){if(e.getBoundingClientRect().left-l<8)at=i});
+    var n=s[Math.max(0,Math.min(s.length-1,at+dir))];
+    t.scrollTo({left:t.scrollLeft+n.getBoundingClientRect().left-l,behavior:calm?'auto':'smooth'})
+  })});
+  t.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);window.addEventListener('load',sync);sync();
+});
+</script>
 </body>
 </html>
