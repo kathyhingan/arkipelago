@@ -21,19 +21,19 @@
 <meta property="og:url" content="https://luxurytoursphilippines.com/journal/philippines-proposal-planning-coron/">
 <meta property="og:title" content="Philippines Proposal Planning | A Private Coron Evening | Arkipelago">
 <meta property="og:description" content="Philippines proposal planning, hour by hour: how a private Coron beach proposal is actually built, from setup crew to sunset. Start planning yours.">
-<meta property="og:image" content="https://luxurytoursphilippines.com/images/peng-peng-oZJFZM_PB14-unsplash.jpg">
+<meta property="og:image" content="https://luxurytoursphilippines.com/images/coron-proposal-og.jpg">
 <meta property="og:site_name" content="Arkipelago Luxury Tours Philippines">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Philippines Proposal Planning | A Private Coron Evening | Arkipelago">
 <meta name="twitter:description" content="Philippines proposal planning, hour by hour: how a private Coron beach proposal is actually built, from setup crew to sunset.">
-<meta name="twitter:image" content="https://luxurytoursphilippines.com/images/peng-peng-oZJFZM_PB14-unsplash.jpg">
+<meta name="twitter:image" content="https://luxurytoursphilippines.com/images/coron-proposal-og.jpg">
 
 <!-- RSS autodiscovery -->
 <link rel="alternate" type="application/rss+xml" title="Arkipelago Journal" href="https://luxurytoursphilippines.com/feed.xml">
 
 <!-- Schema: Article -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Philippines Proposal Planning: The Anatomy of a Private Evening in Coron","description":"Philippines proposal planning, hour by hour: how a private Coron beach proposal is actually built, from setup crew to sunset. Start planning yours.","image":"https://luxurytoursphilippines.com/images/peng-peng-oZJFZM_PB14-unsplash.jpg","datePublished":"2026-07-17","dateModified":"2026-07-17","url":"https://luxurytoursphilippines.com/journal/philippines-proposal-planning-coron/","author":{"@type":"Person","name":"Kathy Hingan","url":"https://luxurytoursphilippines.com/about/"},"publisher":{"@type":"Organization","name":"Arkipelago Luxury Tours Philippines","url":"https://luxurytoursphilippines.com","logo":{"@type":"ImageObject","url":"https://luxurytoursphilippines.com/apple-touch-icon.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Philippines Proposal Planning: The Anatomy of a Private Evening in Coron","description":"Philippines proposal planning, hour by hour: how a private Coron beach proposal is actually built, from setup crew to sunset. Start planning yours.","image":"https://luxurytoursphilippines.com/images/coron-proposal-og.jpg","datePublished":"2026-07-17","dateModified":"2027-01-01","url":"https://luxurytoursphilippines.com/journal/philippines-proposal-planning-coron/","author":{"@type":"Person","name":"Kathy Hingan","url":"https://luxurytoursphilippines.com/about/"},"publisher":{"@type":"Organization","name":"Arkipelago Luxury Tours Philippines","url":"https://luxurytoursphilippines.com","logo":{"@type":"ImageObject","url":"https://luxurytoursphilippines.com/apple-touch-icon.png"}}}
 </script>
 
 <!-- Schema: Breadcrumb -->
@@ -63,6 +63,8 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   /* ─── NAV ─── */
   #nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
   #nav.scrolled{background:rgba(11,31,58,.97);backdrop-filter:blur(12px);padding:14px 24px;border-bottom:1px solid rgba(184,150,110,.15)}
+  /* Solid bar before scrolling: the logo and menu are cream, and this page's background is light */
+  #nav:not(.scrolled){background:#0B1F3A}
   .nav-logo{display:flex;flex-direction:column;gap:2px;text-decoration:none}
   .nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:.1em;color:#FAF8F4}
   .nav-logo-sub{font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:.3em;color:#B8966E;text-transform:uppercase}
@@ -122,10 +124,11 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
 .breadcrumb span{margin:0 8px;opacity:.35}
 
 /* HERO */
-.post-hero{position:relative;min-height:85vw;display:flex;align-items:flex-end;overflow:hidden}
+.post-hero{position:relative;min-height:122vw;display:flex;align-items:flex-end;overflow:hidden}
 @media(min-width:600px){.post-hero{min-height:60vw}}
 @media(min-width:1024px){.post-hero{min-height:600px}}
-.post-hero-bg{position:absolute;inset:0;background-image:url('/images/peng-peng-oZJFZM_PB14-unsplash.jpg');background-size:cover;background-position:center 55%}
+.post-hero-bg{position:absolute;inset:0;background-image:url('/images/coron-proposal-beach-front-900.webp');background-size:cover;background-position:center top}
+@media(min-width:768px){.post-hero-bg{background-image:url('/images/coron-proposal-beach-front-1920.webp');background-position:center top}}
 .post-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,58,.96) 0%,rgba(11,31,58,.45) 55%,rgba(11,31,58,.15) 100%)}
 .post-hero-inner{position:relative;z-index:2;width:100%;padding:40px 20px 44px}
 @media(min-width:768px){.post-hero-inner{padding:56px 40px 56px}}
@@ -173,6 +176,14 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
 .pull-quote p em{color:var(--gold);font-style:normal}
 
 /* SEGMENT CALLOUT */
+.img-pair{display:grid;grid-template-columns:1fr;gap:16px;margin:2.6em 0}
+@media(min-width:600px){.img-pair{grid-template-columns:3fr 2fr}}
+.img-pair figure,.img-in{margin:0}
+.img-in{margin:2.6em 0}
+.img-pair img{display:block;width:100%;height:auto;object-fit:cover}
+@media(min-width:600px){.img-pair img{height:300px}}
+.img-in img{display:block;width:100%;height:auto}
+.img-caption.cap{opacity:1;color:#5A6474;font-size:11px;letter-spacing:.06em;text-transform:none}
 .segment-callout{background:var(--sand);border-left:2px solid var(--gold);padding:22px 24px;margin:2.4em 0}
 .sc-label{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .segment-callout p{margin:0;font-size:17px;color:var(--slate);line-height:1.8}
@@ -348,7 +359,7 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   <div class="post-hero-inner">
     <div class="post-eyebrow">Couples · Coron Palawan</div>
     <h1>Philippines Proposal Planning: <em>The Anatomy of a Private Evening in Coron</em></h1>
-    <div class="post-meta">By Kathy Hingan · 17 July 2026 · 6 min read</div>
+    <div class="post-meta">By Kathy Hingan · 17 July 2026 · Updated 1 January 2027 · 6 min read</div>
   </div>
 </header>
 
@@ -359,6 +370,8 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   <p>That is roughly how far a photographer needs to stand to stay invisible while still holding a clear sightline on your hands. Closer, and she notices. Further, and the light goes soft and the moment turns into a wildlife documentary. Forty to fifty metres, positioned thirty minutes early, facing the right way as the sun drops behind the karst: that number is the whole difference between a photograph you frame and a photograph you scroll past.</p>
 
   <p>Philippines proposal planning lives entirely in details like that one. What follows is a real evening, designed for a real client in Coron, Palawan, laid out hour by hour. Names and dates have been removed. Everything else is exactly as it was built.</p>
+
+  <p>The photographs are from another evening we planned in Coron, in November 2026. That couple chose candles and a low table beside the rocks, set in plain view, and they kindly let us share it. No two evenings are built the same way.</p>
 
   <h2>Why Coron Rather Than El Nido</h2>
 
@@ -426,10 +439,10 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   </div>
 </article>
 
-<!-- IMAGE: couple at Twin Lagoon, Coron -->
+<!-- IMAGE: the proposal -->
 <div class="img-contained">
-  <img src="/images/el-nido-kayak-bow-dog.jpg" alt="Looking out across a Palawan lagoon from a kayak, karst cliffs ahead, our dog on the bow" loading="lazy" width="1080" height="1350" />
-  <div class="img-caption">Palawan on your own terms, private water, no other vessels, no shared schedule</div>
+  <img src="/images/coron-beach-proposal-candles-1500.webp" srcset="/images/coron-beach-proposal-candles-900.webp 900w, /images/coron-beach-proposal-candles-1500.webp 1500w" sizes="(min-width:780px) 700px, 92vw" alt="A man kneels to propose inside a heart of candles on a beach in Coron, photographed from a distance" loading="lazy" width="1500" height="1000" />
+  <div class="img-caption cap">November 2026. Taken from a distance, so the moment stayed theirs.</div>
 </div>
 
 <!-- BODY SECTION 2 -->
@@ -451,6 +464,17 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
     <p>The photographer is on site for four and a half hours to produce perhaps ninety usable frames from a twenty-minute window that cannot be repeated. Position, timing, and lens choice matter more than any equipment spec. The photographers we work with for <a href="/experiences/honeymoon-proposals/">proposal and honeymoon evenings</a> have all done this before, in this light, at this distance. That experience is not interchangeable.</p>
   </div>
 
+  <div class="img-pair">
+    <figure>
+      <img src="/images/coron-proposal-piggyback.webp" alt="A newly engaged couple laughing on a beach in Coron, with limestone cliffs behind them" loading="lazy" width="1349" height="900" />
+      <figcaption class="img-caption cap">Just engaged.</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/coron-proposal-close.webp" alt="A couple nose to nose at golden hour, engagement ring visible" loading="lazy" width="600" height="900" />
+      <figcaption class="img-caption cap">The same evening, a quieter frame.</figcaption>
+    </figure>
+  </div>
+
   <h2>Where the Money Actually Goes</h2>
 
   <p>Couples planning this from abroad tend to assume the cost sits in the flowers and the dinner. It does not.</p>
@@ -458,6 +482,11 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   <p>It sits in exclusivity: reserving a beach so that no third party can land on it. It sits in the vessel, private and round trip. And it sits in the photographer, who is on site for four and a half hours to produce perhaps ninety usable frames from a twenty-minute window that cannot be repeated.</p>
 
   <p>Styling scales. A standard floral arrangement with candles and a three-course dinner is a complete evening. Premium florals with lanterns and a fire pit, a five-course menu with a private chef, a trimaran instead of a speedboat: these are choices, not requirements. The proposal is the proposal whichever version you build around it.</p>
+
+  <figure class="img-in">
+    <img src="/images/coron-proposal-candles.webp" alt="A couple at a low table on the sand beside a heart of candles and rose petals in Coron" loading="lazy" width="1349" height="900" />
+    <figcaption class="img-caption cap">One version: candles, rose petals, flowers and a low table on the sand.</figcaption>
+  </figure>
 
   <p>Pricing on evenings like this is worked out in conversation, once we know your date, your resort, and who else is travelling with you. There is no menu, because there is no standard evening.</p>
 
@@ -496,9 +525,9 @@ body{overflow-x:hidden;background:#FAF8F4;color:#2D2D2D;font-family:'EB Garamond
   </div>
 </article>
 
-<!-- IMAGE: private boat, Coron -->
-<div class="img-contained" style="margin-bottom:0">
-  <img src="/images/el-nido-kayak-dog.jpg" alt="Kayaking through Palawan's limestone lagoons, the kind of private access a well-planned journey delivers" loading="lazy" width="1080" height="1080" />
+<!-- IMAGE: dusk, Coron -->
+<div class="img-contained" style="margin-bottom:0;padding-bottom:56px">
+  <img src="/images/coron-sunset-dinner-for-two-1400.webp" srcset="/images/coron-sunset-dinner-for-two-800.webp 800w, /images/coron-sunset-dinner-for-two-1400.webp 1400w" sizes="(min-width:780px) 700px, 92vw" alt="A couple shares a candlelit beach picnic facing the sea at dusk in Coron, Palawan" loading="lazy" width="1400" height="934" />
 </div>
 
 <!-- FOOTER -->
